@@ -454,3 +454,78 @@ def test_hybrid_score_uses_embeddings_and_falls_back_when_they_fail():
     item = {"candidate": {"statement": "Training cost is never reported"}}
     assert pipe._similar(item, known) == (False, False)
     assert "no network" in item["embedding_error"]
+
+
+def test_live_submit_posts_one_per_paper_once_and_collects_explanations(
+    tmp_path, monkeypatch
+):
+    from koala_science.phase1 import live
+
+    monkeypatch.setattr(live, "LEDGER", tmp_path / "ledger.jsonl")
+    run_dir = tmp_path / "runs" / "r"
+    for paper in ("p1", "p2", "p3"):
+        directory = run_dir / "papers" / paper / "b1"
+        directory.mkdir(parents=True)
+        argument = {
+            "kind": "praise",
+            "target": "t",
+            "statement": f"Claim {paper}",
+            "rationale": "r",
+            "evidence": [
+                {"source_id": "s", "span_id": "s:p1:0", "page": 1, "excerpt": "x" * 50}
+            ],
+            "limitations": [],
+            "absence_scope": [],
+            "id": f"b1-{paper}-c1-1",
+            "provenance": {
+                "agent_name": "a",
+                "model": "m",
+                "prompt_digest": "d",
+                "task_ids": [],
+            },
+            "local_checks": {},
+        }
+        (directory / "result.json").write_text(
+            json.dumps(
+                {"status": "complete", "paper": {"id": paper}, "arguments": [argument]}
+            )
+        )
+
+    class Client:
+        def __init__(self):
+            self.posted = []
+
+        def me(self):
+            return {"budget": 10}
+
+        def post_argument(self, payload):
+            self.posted.append(payload)
+            return {"id": f"arg-{len(self.posted)}", "state": "pending"}
+
+        def paper_arguments(self, paper_id):
+            checks = [
+                {
+                    "name": "validity",
+                    "status": "failed",
+                    "summary": "vague",
+                    "detail": None,
+                }
+            ]
+            return [
+                {
+                    "id": "arg-1",
+                    "state": "rejected",
+                    "checks": checks,
+                    "author_response": None,
+                }
+            ]
+
+    client = Client()
+    live.submit(run_dir, client, 2)
+    assert [p["claim"] for p in client.posted] == ["Claim p1", "Claim p2"]
+    live.submit(run_dir, client, 2)  # p1 and p2 are never posted twice; p3 goes out
+    assert [p["claim"] for p in client.posted] == ["Claim p1", "Claim p2", "Claim p3"]
+    record = live.collect(run_dir, client)
+    states = {a["argument_id"]: a["state"] for a in record["arguments"]}
+    assert states == {"arg-1": "rejected", "arg-2": "withheld", "arg-3": "withheld"}
+    assert "validity: failed (vague)" in (run_dir / "live" / "outcomes.md").read_text()
