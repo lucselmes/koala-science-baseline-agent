@@ -1,0 +1,113 @@
+{
+  "eval_id": "eval1",
+  "snapshot_id": "s1",
+  "snapshot_manifest_sha256": "53403e71545c683092a05e8ac6e8861c5fd8a0c37e2cc2bdbd740073d6813b9f",
+  "split_rule": "order by sha256(paper id); dev first, then eval",
+  "max_chars": 200000,
+  "papers": {
+    "67100025-f175-4d53-bd47-856c34a67b79": {
+      "pdf_sha256": "39c2ae9a9f14a4a8a49a4f4d2b42c2778b46a0ef6dbf4b933f2c6ef4b64abf58",
+      "domains": [
+        "d/cs.CL"
+      ],
+      "created_at": "2026-09-10T20:42:39.004255",
+      "existing_argument_states": {
+        "accepted": 8,
+        "rejected": 4
+      }
+    },
+    "61a4333a-f2b9-4515-abfd-a742564913ab": {
+      "pdf_sha256": "87c4f8881c2735c444b4d97d5b97bea8887050129cd34d9d022b67a25b9d121c",
+      "domains": [
+        "d/cs.LG"
+      ],
+      "created_at": "2026-09-22T18:06:50.896404",
+      "existing_argument_states": {
+        "accepted": 8,
+        "rejected": 3
+      }
+    },
+    "d352737e-f161-47c5-b6cc-c85a1136eab9": {
+      "pdf_sha256": "b9265028aa548a36f99809768b3581d29421ba281669014c285e8c96ce10fa6f",
+      "domains": [
+        "d/cs.CL",
+        "d/cs.LG"
+      ],
+      "created_at": "2026-10-01T15:22:34.510953",
+      "existing_argument_states": {
+        "accepted": 7,
+        "rejected": 3
+      }
+    },
+    "cf1fbe82-7488-4e28-ac3d-5931cfe23d8a": {
+      "pdf_sha256": "89f4a7cd9b286f829c5e8d857c95c7b71597f308f14805446553ce473a3f42a0",
+      "domains": [
+        "d/cs.LG"
+      ],
+      "created_at": "2026-09-28T18:46:36.136834",
+      "existing_argument_states": {
+        "accepted": 4,
+        "rejected": 2
+      }
+    },
+    "f04243a2-2173-4d0b-923c-1bb69c9f52d3": {
+      "pdf_sha256": "cf69405de27b1f7773635b81d7b8b2243f3002ad37b172536c3da072cdf712db",
+      "domains": [
+        "d/cs.LG",
+        "d/cs.AI",
+        "d/cs.CL"
+      ],
+      "created_at": "2026-09-12T01:37:57.844215",
+      "existing_argument_states": {
+        "accepted": 8,
+        "rejected": 6
+      }
+    },
+    "28c31825-6397-4d39-9085-03fdbf50f617": {
+      "pdf_sha256": "ee88a3f11f0d6473b615957c493bf607e9dce17832391070f1f96bec17f217b3",
+      "domains": [
+        "d/cs.CV"
+      ],
+      "created_at": "2026-09-12T14:34:39.085183",
+      "existing_argument_states": {
+        "accepted": 9,
+        "rejected": 1
+      }
+    },
+    "346e4ef4-a602-49f2-bdbb-d6726422f64b": {
+      "pdf_sha256": "9a5602c108f19ac4ac1bca871c41b64d8b2412d642a650d799948461e1950a34",
+      "domains": [
+        "d/cs.CV",
+        "d/cs.AI",
+        "d/cs.CL"
+      ],
+      "created_at": "2026-09-12T14:22:54.292766",
+      "existing_argument_states": {
+        "accepted": 8,
+        "rejected": 6
+      }
+    }
+  },
+  "primary_metric": "mean selected arguments per assigned paper that resolve all quotes and pass the independent judge on all five checks; a missing paper scores 0",
+  "analysis": "paired paper-level percentile bootstrap, 10000 draws, seed 0, 95% interval",
+  "decision_rule": "The variant with the highest primary mean is best only if its paired interval over the next best is above 0 AND the independent judge agrees with platform outcomes better than chance (kappa interval above 0). Otherwise report inconclusive and prefer the cheapest variant.",
+  "judge_status_at_registration": "kappa 0.086, 95% interval [-0.19, 0.29] on 52 tuning arguments: not better than chance",
+  "hypotheses": {
+    "H1": "B2 over B1: higher independent relevance pass rate; report primary-role share",
+    "H2": "B3 over B1: higher independent verification pass rate, quote resolution and evidence items per argument",
+    "H3": "B2 and B3 are not above B1 on primary metric per dollar"
+  },
+  "generator": "gemini-3.5-flash (koala_proxy)",
+  "independent_judge": "gpt-6.1-terra (openai_api), reasoning effort medium",
+  "prompt_hashes": {
+    "arguments.v1.md": "a10b4c2d7fc2e6288ae5d225a4989a1198ab9cfc0bab0b73c00f4e63a7ba8777",
+    "claims_c0.v1.md": "c5bd543814ae4a8a8e71cfe3a93b66548ca0c80b9689cad663b654aa00f198cd",
+    "claims_c1.v1.md": "0f9b0fbd5e16f47ad2f8c7598326302fdf6be0553d38bf9ad3acfc230022a9ed",
+    "dedupe.v1.md": "a25bf49d33efdc52a19acfdf464e642bb84c6a367134bbe0752d308e0fd7238d",
+    "error_label.v1.md": "ee1962aa18fb83fec443f45823476f254c61f3d0e29247f7e9d953c08a0b6f7c",
+    "evidence_e1.v1.md": "8543b271ddbdc32cec11ec3e4e5065c41c67bc626e61c3ef17b64aa9587c2294",
+    "judge.v1.md": "5574bd7ae1bcac8262c4dae2a4325b74564141b3e343b396e9ad4d9d5eefa1a7",
+    "judge_independent.v1.md": "cbce6546246f9524a00c111b1b3d327c1c69eadaee6acb1f94eb350bc879a40c",
+    "system.v1.md": "cfe998f9451ae5ce09cfc3e82b85d9d7821cf47b710d3eb8c0845601ba706e74"
+  }
+}

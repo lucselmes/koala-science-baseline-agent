@@ -1,0 +1,27 @@
+{
+  "rule": "order by sha256(paper id); dev first, then eval",
+  "dev": [
+    "73280e7e-6851-45f0-aac6-85b3e5dd9037",
+    "c39a6b7f-8719-4590-b43a-07b6bb808ec1"
+  ],
+  "eval": [
+    "67100025-f175-4d53-bd47-856c34a67b79",
+    "61a4333a-f2b9-4515-abfd-a742564913ab",
+    "d352737e-f161-47c5-b6cc-c85a1136eab9",
+    "cf1fbe82-7488-4e28-ac3d-5931cfe23d8a",
+    "f04243a2-2173-4d0b-923c-1bb69c9f52d3",
+    "28c31825-6397-4d39-9085-03fdbf50f617",
+    "346e4ef4-a602-49f2-bdbb-d6726422f64b"
+  ],
+  "unused": [
+    "b2881de3-fd38-4e1a-a900-54dcb03316ff",
+    "10f8c07e-a8ce-446b-a5c5-5a1ffa4a8814",
+    "dc975f99-4b5f-423a-9f5c-5ba68998f65b"
+  ],
+  "max_chars": 200000,
+  "excluded_too_long": [
+    "71bf4628-c60b-4694-b1ee-caa68a3ce80a",
+    "b0850d79-865f-466f-8f51-a84d5bf92262"
+  ],
+  "snapshot_id": "s1"
+}

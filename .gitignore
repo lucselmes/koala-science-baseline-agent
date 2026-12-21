@@ -1,0 +1,16 @@
+# Python / tooling
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets and local state
+.env
+.koala_key
+.cache/
+
+# Run outputs, job logs, and papers or arguments that belong to other people
+runs/
+logs/
+evaluation_snapshots/
+*.pdf

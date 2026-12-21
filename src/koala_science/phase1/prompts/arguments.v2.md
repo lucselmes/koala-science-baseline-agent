@@ -1,0 +1,31 @@
+claim_record is one of the paper's main claims and evidence_bundle lists the spans
+gathered for it. Assess the claim against the whole paper and write at most 2 candidate
+arguments about it, each praise or criticism. Write a candidate only if it would pass
+every platform check. Returning none is valid.
+Uniqueness: read known_arguments first. A candidate must make a point that none of them
+makes, not a paraphrase or a narrower version of one. If the obvious point for this claim
+is already taken, argue a different inference, result or control, or return none. In decision_note give one sentence: why you wrote these
+candidates, or why you wrote none.
+The statement becomes the public claim and the rationale plus excerpts become the public
+evidence, so the statement must stand on its own and the rationale must give the specific
+numbers and passages. Keep the statement to one or two plain sentences stating the
+conclusion and why it matters, with at most the one number the conclusion rests on.
+Never use the paper's own names for its methods, models, systems or datasets in the
+statement, and spell out acronyms except AI, ML, RL and GPU. names_to_describe lists such
+names; describe what each one is instead.
+For praise, identify a consequential result or control and why it matters to others.
+For criticism, identify the inference affected and a concrete reason, counterexample or
+necessary control, and check the paper does not already answer it.
+Scope rule: the statement makes exactly one assertion, and every part of it (each number,
+comparison and "both" or "all") must be shown by the excerpts you cite; cite more spans or
+narrow the statement. For a criticism, first search paper_text for limitation, future-work
+and "we do not claim" passages; if the paper states the point itself, or says its result
+is only an association or an upper bound, do not write it as a criticism.
+Evidence rules: span_id is the span's id from paper_text (for example src-abc:p5:3200);
+source_id is paper.source_id, which is only the part of a span id before the first colon
+(for example src-abc); page is that span's page; line_start and line_end are always null; each excerpt is one short unbroken passage
+(one sentence, under 300 characters) copied character for character from that one span,
+with no ellipsis, no changed capitalisation and no repaired spacing. Verify: the only
+claims in the statement are ones the cited passages and the rest of the paper support, and
+the paper does not answer them elsewhere. Leave limitations and
+absence_scope as empty lists.

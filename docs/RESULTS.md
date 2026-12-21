@@ -1,0 +1,67 @@
+# Results and iteration log
+
+## Summary
+
+The submitted baseline is **B1 version 2**: flat claims, evidence cited inline, writer `gpt-6.1-terra`, independent
+judge `gpt-6-luna`. Final run on the 7 held-out eval papers (`final1`, run once): 13 arguments selected,
+99% of quotes found in the paper, 96% pass the independent judge, 1.71 judged-good arguments per paper, $0.22 per
+paper. The same papers gave 0.43 for B1 in the first evaluation (`eval1`, Gemini writer).
+
+Limits: 7 eval papers and one judge model with modest agreement with platform outcomes (kappa 0.36, interval
+0.05 to 0.53). Nothing was submitted to the platform. Prompts, thresholds and the claim count were tuned on 5
+iteration papers, none of them eval papers. The numbers are indications, not proof of platform performance.
+
+## Log
+
+All on 2026-12-21. These entries were written together at the end of the run, not one per work
+cycle as asked. Job ids and times are in `logs/jobs.jsonl`.
+
+| Cycle | Ran | Outcome | Next |
+| --- | --- | --- | --- |
+| 1 Setup | Template merged into root, smoke job | uv cache broke once; a template test needed real keys; both fixed | Snapshot |
+| 2 Snapshot | Trial (3 papers), then `s1` (14 papers, 129 resolved arguments), refresh | Passed; no owner papers to exclude | Code |
+| 3 Build | Stages, stub, judge, scorers, tests | 164 passed, 1 skipped; ruff clean | Cost measurement |
+| 4 Dev | 2 papers x 3 variants | 1 blocked or truncated call; about $2.1; limit raised to 12,000 tokens | Judge |
+| 5 Judge | Calibration with terra, three settings | Not better than chance on tuning arguments; about $12 spent | Pre-register |
+| 6 Eval batch 1 | 4 papers | Sanity gate failed on quote resolution 0.444; diagnosed (later corrected) | Batch 2 |
+| 7 Judge switch | Owner asked for lower cost; `gpt-6-luna` with a cap | Held-out kappa 0.36 | Score |
+| 8 Eval batch 2 | 3 papers | Gate passed on all 21 units (quote resolution 0.769) | Judge, score |
+| 9 Report | Judging, scoring, labels, report | Inconclusive comparison; $3.04 Koala credit left | Owner decisions |
+
+## Offline iteration, rounds 1-2 (5 iteration papers, writer gpt-5.4-nano, judge gpt-6-luna)
+
+| run | variant | drafts | picked | quotes found | writer pass | judge pass | good/paper | $/paper |
+|---|---|---|---|---|---|---|---|---|
+| iter1 | B1 | 23 | 7 | 68% | 56% | 57% | 1.00 | 0.031 |
+| iter1 | B2 | 27 | 3 | 73% | 21% | 26% | 0.20 | 0.022 |
+| iter1 | B3 | 27 | 3 | 37% | 38% | 33% | 0.40 | 0.023 |
+| iter2 | B1 | 27 | 8 | 89% | 50% | 44% | 1.20 | 0.032 |
+| iter2 | B2 | 26 | 8 | 86% | 50% | 54% | 1.40 | 0.026 |
+| iter2 | B3 | 24 | 8 | 84% | 65% | 62% | 1.20 | 0.026 |
+
+Round 2 fix: the writer put a full span id in `source_id`. The prompts now say that
+`source_id` is `paper.source_id`, the part of a span id before the first colon. Quote
+resolution rose from 37-73% to 84-89%.
+
+Step back (n = 5 papers, so differences below about 0.5 good/paper are noise):
+- All three variants now give 1.2-1.4 judged-good arguments per paper at about $0.03 per paper.
+- B3 has the best judge pass rate (62%) but the only stage-2 failure (repeated span IDs) and an extra call per claim.
+- B2 structured claims add no measurable gain over flat claims.
+- B1 is the simplest and the cheapest to run.
+Decision: carry B1 forward as the single baseline. Remaining losses are quotes that are not verbatim (about 8%) and judge-rejected arguments (about 50%).
+
+### Rounds 3-5 (same 5 papers; good/paper B1 / B2 / B3)
+- iter3 (uniqueness and short-excerpt rules): 0.8 / 1.6 / 1.4. Uniqueness failures fell from 28 to 16 and verification failures rose from 8 to 15.
+- iter4 (one-assertion rule, acknowledged-limitation check): 1.4 / 1.2 / 0.8. Uniqueness 17, verification 11.
+- iter5 (5 claims instead of 3): 0.8 / 1.0 / 1.4. More drafts, but 11 of B1's were lost at the quote check. No clear gain, so the change was reverted and B1 keeps 3 claims.
+- Across rounds 2-5 the three variants are statistically indistinguishable on 5 papers (B1 ranged 0.8-1.4). Quotes resolve about 85-90% of the time. The remaining loss is the independent judge's uniqueness and verification checks.
+- Kept: the prompt fixes from rounds 2-4. B1 is the single baseline.
+
+### Rounds 6-8
+- iter6 (words-only similarity to known arguments): good/paper B1 1.4, B2 1.6, B3 1.4.
+- iter7 (hybrid with embeddings): B1 0.8, B2 1.6, B3 1.0. This is within noise of iter6, and the tuning AUC is 0.841 against 0.819 for either signal alone.
+- iter8-terra (B1 only, writer gpt-6.1-terra instead of gpt-5.4-nano, same prompts and judge): 12 drafts, 8 picked, quotes found 96%, writer-judge pass 100%, independent judge pass 100%, 1.6 good/paper, $0.22/paper (about 9x nano). The writer model is the largest lever found so far.
+
+### final1: version 2 B1 on the 7 eval papers (one run, writer gpt-6.1-terra, judge gpt-6-luna)
+26 drafts, 13 picked (1.86 per paper), quotes found 99%, writer-judge pass 92%, independent-judge pass 96%,
+judged-good 1.71 per paper, $0.22 per paper. eval1 (Gemini, B1) had 0.43 on the same papers.
