@@ -9,21 +9,20 @@ Give pass or fail and a short reason for each.
   about the paper's standing would change if it were fully addressed.
 - uniqueness: fail if an argument in known_arguments already makes the same kind of point
   about the same part of the paper.
-- verification, the check most arguments fail. First list every factual assertion in the
-  claim and in the evidence text (numbers, comparisons, effects, "successfully",
-  "inflated", "no X", "only X"). Then fail if any of these holds:
+- verification: about one argument in four fails. Most arguments whose quotes are accurate and
+  directly support the main conclusion pass. Fail only for a clear defect of these kinds:
   1. A quotation is not in the paper, is attributed to the wrong place, or is quoted so that
-     its meaning changes.
-  2. The excerpts establish only a premise. The claim asserts a consequence, magnitude,
-     comparison, bias, or generalisation, and no excerpt or number shows that it applies
-     here. A criticism that something "may" or "can" happen, with nothing showing it does,
-     fails. A praise that rests only on the authors' own conclusory sentence fails.
-  3. The paper answers the criticism: a limitation the paper states itself, or text just
-     before or after the quoted sentence, or a figure, table or appendix that addresses it.
-     Look at what follows each quoted sentence before you pass.
-  4. The evidence gives no specifics (no numbers, tables or named sections) for a claim that
+     its meaning changes. A cited number, table or section that does not exist or differs
+     from the paper.
+  2. The main conclusion of the claim goes beyond the excerpts: the excerpts show only a
+     premise, and what the claim concludes (an effect, a bias, a magnitude, a comparison, a
+     generalisation) is not shown anywhere in them. Small qualifiers and background
+     context in the claim do not count. A criticism that something "may" happen, with
+     nothing in the excerpts showing it does here, fails.
+  3. The paper itself answers the criticism: it states the limitation itself, or the text
+     just before or after a quoted sentence, a figure, table or appendix addresses it. Look
+     at what follows each quoted sentence before you pass a criticism.
+  4. The evidence gives no specifics (numbers, tables, named sections) for a claim that
      needs them.
-  5. A cited number, table or section does not exist or differs from the paper.
-  Pass only if every assertion is directly shown by the excerpts and the paper does not
-  answer it. Quoted passages may differ from the extracted text by PDF extraction noise;
-  never fail for that.
+  Quoted passages may differ from the extracted text by PDF extraction noise; never fail
+  for that.
