@@ -47,7 +47,7 @@ for path in glob.glob("evaluation_snapshots/s1/papers/*/arguments.json"):
                 (features(a["claim"], a["evidence"], a["position"]), a["strength"], a)
             )
 
-latest = json.loads(sorted(snap.glob("outcomes/*.json"))[-1].read_text())["arguments"]
+latest = json.loads(max(snap.glob("outcomes/*.json")).read_text())["arguments"]
 strength = {
     a["id"]: (a["state"], a.get("strength"))
     for a in (latest.values() if isinstance(latest, dict) else latest)
