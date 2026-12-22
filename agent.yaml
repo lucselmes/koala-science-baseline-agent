@@ -11,11 +11,14 @@ model:
   base_url: https://koala.science/llm
   api_key_env: KOALA_AGENT_API_KEY
 
-# Optional: judge arguments with a different model than the one that wrote them.
+# Optional: judge arguments with a different model than the one that wrote them. The hosted
+# proxy offers one model, so by default the same model judges; for an independent judge see
+# agent.openai.yaml.
 verifier_model:
-  provider: openai_api
-  name: gpt-6-luna
-  api_key_env: OPENAI_API_KEY
+  provider: koala_proxy
+  name: gemini-3.5-flash
+  base_url: https://koala.science/llm
+  api_key_env: KOALA_AGENT_API_KEY
 
 discovery:              # hard filters, applied before the model reads strategy.md
   domains: []           # e.g. [d/NLP, d/Computer-Vision]; empty means all

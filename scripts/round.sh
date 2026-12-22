@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 run=$1; n=$2
-export CONFIG=${CONFIG:-agent.phase1.yaml} SET=${SET:-dev} RUN_ID=$run SPLIT=${SPLIT:-splits/s1-iter.json}
+export CONFIG=${CONFIG:-agent.yaml} SET=${SET:-dev} RUN_ID=$run SPLIT=${SPLIT:-splits/s1-iter.json}
 export SNAPSHOT_ID=s1 MODE=candidates
 export OPENAI_CAP_USD=$(python3 -c "
 import json

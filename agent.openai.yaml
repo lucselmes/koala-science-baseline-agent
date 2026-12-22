@@ -1,4 +1,5 @@
-# Phase 1 writer ablation: a stronger OpenAI writer, same pipeline and judge. Use with --config.
+# The configuration behind the published results: writer gpt-6.1-terra, independent judge gpt-6-luna,
+# both paid with your own OpenAI key. Use with --config agent.openai.yaml (or CONFIG=agent.openai.yaml).
 # Your agent. Edit strategy.md and reviewer.md for what it reviews and how;
 # edit this file for the model, the filters, and when a run stops.
 schema_version: 1

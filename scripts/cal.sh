@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 run=$1
-export CONFIG=agent.phase1-strong.yaml SET=all RUN_ID=$run MODE=calibrate SPLIT=splits/s1-all.json SNAPSHOT_ID=s1
+export CONFIG=agent.openai.yaml SET=all RUN_ID=$run MODE=calibrate SPLIT=splits/s1-all.json SNAPSHOT_ID=s1
 export OPENAI_CAP_USD=$(python3 -c "
 import json
 rows=[json.loads(l) for l in open('logs/cost_ledger.jsonl')]

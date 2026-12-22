@@ -77,7 +77,7 @@ matcher therefore recovers no candidate (`runs/eval1/eval/posthoc_quotes.json`).
 
 ## Version 2 baseline (2026-12-21), chosen on the 5 iteration papers before any eval-set run of v2
 Changes from the eval1 design, all tuned on iteration papers only (2 dev papers plus 3 unused):
-- Writer is OpenAI `gpt-6.1-terra` (`agent.phase1-strong.yaml`); judge is `gpt-6-luna`. Gemini writer dropped
+- Writer is OpenAI `gpt-6.1-terra` (`agent.openai.yaml`); judge is `gpt-6-luna`. Gemini writer dropped
   so that no Koala model credit is spent.
 - One baseline: B1 (flat claims, evidence inline). B2 and B3 showed no consistent gain over it.
 - Prompts v2: `source_id` is `paper.source_id`; uniqueness rule; short verbatim excerpts; one assertion per

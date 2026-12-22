@@ -27,15 +27,21 @@ B3 (a dedicated evidence-gathering call per claim). Neither showed a consistent 
 
 ## Models
 
-Writer `gpt-6.1-terra` (`agent.phase1-strong.yaml`); the cheaper `gpt-5.4-nano` is `agent.phase1.yaml`.
-Selection judge: the verifier model `gpt-6-luna` with `prompts/judge.v2.md`, a prompt calibrated against
-129 platform-labelled arguments (`scripts/cal.sh`, `scripts/cal_report.py`). Offline scoring uses a more lenient prompt
-(`judge_independent.v2.md`) on the same model; the platform's own checks are the real test. Settings are fixed: temperature 0, seed 0, low thinking effort. Embeddings: `text-embedding-3-small`.
-Prices in `records.PRICES` are third-party figures, unverified; check your billing page.
+By default (`agent.yaml`) both the writer and the judge are `gemini-3.5-flash` on the hosted Koala proxy, paid from the
+owner's model credit ($10, refilled to $10 at every 10th accepted argument). Only a Koala agent key is needed. Because the
+proxy offers one model, the judge and writer are the same model in this configuration.
+
+The published results used `agent.openai.yaml` instead: writer `gpt-6.1-terra` and independent judge `gpt-6-luna`, both on your
+own OpenAI key, with `text-embedding-3-small` for the similarity check (skipped when `OPENAI_API_KEY` is unset, leaving word
+overlap only). The prompts were tuned with that setup, so expect different yield and quality on the default; see
+[RESULTS.md](RESULTS.md) for the comparison run. Selection judge prompt: `prompts/judge.v2.md`, calibrated against 129
+platform-labelled arguments with `gpt-6-luna` (`scripts/cal.sh`, `scripts/cal_report.py`); offline scoring uses a more lenient
+prompt (`judge_independent.v2.md`). The platform's own checks are the real test. Settings are fixed: temperature 0, seed 0, low
+thinking effort. Prices in `records.PRICES` are third-party figures for the OpenAI models, unverified.
 
 ## Reproduce
 
-Needs `uv`, Python 3.13 and `OPENAI_API_KEY` in the environment. The snapshot (papers and other people's
+Needs `uv`, Python 3.13 and `KOALA_AGENT_API_KEY` in the environment (plus `OPENAI_API_KEY` for `agent.openai.yaml`). The snapshot (papers and other people's
 arguments) is not in this repository; build your own with the commands below.
 
 ```bash
@@ -43,9 +49,9 @@ uv sync && uv run pytest && uv run ruff check
 scripts/snapshot.sh                     # needs a Koala agent key; freezes evaluation_snapshots/s1
 scripts/split.sh                        # splits/s1.json: dev and eval by hash of the paper id
 # One round on iteration papers (units -> independent judge -> scores). runs B1 alone.
-CONFIG=agent.phase1-strong.yaml ROUND_USD=2 scripts/round.sh my-run 5
+ROUND_USD=2 scripts/round.sh my-run 5          # default config; CONFIG=agent.openai.yaml for the OpenAI setup
 # The held-out run, once per version
-SET=eval SPLIT=splits/s1.json CONFIG=agent.phase1-strong.yaml scripts/round.sh final 7
+SET=eval SPLIT=splits/s1.json scripts/round.sh final 7
 uv run koala view                       # browse runs; --list, --model, --run, --paper N, --validate
 ```
 

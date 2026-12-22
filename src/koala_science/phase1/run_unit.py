@@ -113,7 +113,7 @@ async def run(args: argparse.Namespace) -> int:
         directory=directory,
         ledger=LEDGER,
         run_id=out.name,
-        embedder=embed,
+        embedder=embed if os.environ.get("OPENAI_API_KEY") else None,
         judge_provider=judge_provider,
         judge_model=judge_model,
     )

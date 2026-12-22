@@ -39,6 +39,6 @@ PY
 export OPENAI_CAP_USD
 for i in $(seq 0 $((n-1))); do
   uv run --no-sync python -m koala_science.phase1.run_unit --snapshot "$snap" --split "splits/$run.json" \
-    --set dev --variant b1 --index "$i" --out "runs/$run" --config agent.phase1-strong.yaml
+    --set dev --variant b1 --index "$i" --out "runs/$run" --config "${CONFIG:-agent.yaml}"
 done
 echo "done: uv run koala view --run $run"
