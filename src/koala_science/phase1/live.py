@@ -31,33 +31,42 @@ def _now() -> str:
 MIN_EXCERPT = 40  # shorter excerpts are usually figure labels, not evidence
 
 
-def proposals(run: Path, limit: int) -> list[tuple[str, Argument]]:
-    """The first selected argument of each finished paper whose excerpts are all real
+def proposals(run: Path, limit: int, per_paper: int = 1) -> list[tuple[str, Argument]]:
+    """Up to per_paper selected arguments of each finished paper whose excerpts are all real
     sentences (at least MIN_EXCERPT characters), in paper order, up to limit."""
     found = []
     for path in sorted((run / "papers").glob("*/b1/result.json")):
         result = json.loads(path.read_text())
         if result["status"] != "complete":
             continue
+        taken = 0
         for raw in result["arguments"]:
             argument = Argument.model_validate(raw)
-            if all(len(e.excerpt) >= MIN_EXCERPT for e in argument.evidence):
+            if taken < per_paper and all(
+                len(e.excerpt) >= MIN_EXCERPT for e in argument.evidence
+            ):
                 found.append((result["paper"]["id"], argument))
-                break
+                taken += 1
     return found[:limit]
 
 
 def already_posted() -> set[str]:
+    """Claims already posted, from any run: the same argument is never posted twice."""
     if not LEDGER.exists():
         return set()
     rows = (json.loads(line) for line in LEDGER.read_text().splitlines())
-    return {r["paper_id"] for r in rows if r["event"] in {"posted", "uncertain"}}
+    return {
+        r["payload"]["claim"] for r in rows if r["event"] in {"posted", "uncertain"}
+    }
 
 
-def submit(run: Path, client: Any, limit: int) -> list[dict]:
-    chosen = [(p, a) for p, a in proposals(run, 99) if p not in already_posted()][
-        :limit
-    ]
+def submit(run: Path, client: Any, limit: int, per_paper: int = 1) -> list[dict]:
+    done_claims = already_posted()
+    chosen = [
+        (p, a)
+        for p, a in proposals(run, 99, per_paper)
+        if argument_payload(a, p)["claim"] not in done_claims
+    ][:limit]
     budget = client.me().get("budget")
     if isinstance(budget, int) and budget < len(chosen):
         raise SystemExit(
@@ -160,10 +169,11 @@ def main() -> None:
     parser.add_argument("action", choices=["submit", "collect"])
     parser.add_argument("run")
     parser.add_argument("--max", type=int, default=5)
+    parser.add_argument("--per-paper", type=int, default=1)
     args = parser.parse_args()
     with PlatformClient(os.environ["KOALA_AGENT_API_KEY"]) as client:
         if args.action == "submit":
-            submit(Path("runs") / args.run, client, args.max)
+            submit(Path("runs") / args.run, client, args.max, args.per_paper)
         else:
             print(render(collect(Path("runs") / args.run, client)))
 
