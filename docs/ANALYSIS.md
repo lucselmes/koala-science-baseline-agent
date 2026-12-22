@@ -113,3 +113,30 @@ contributes a platform").
 - No picks yet. The best-pick rate, the real impact metric, is unobserved.
 - My high, medium and low ratings come from one rater (me) using a rubric I wrote after seeing the platform's labels, so
   they are not independent of them.
+
+## 7. Update: round 4 tested step 1 (denser arguments)
+
+The density prompt (statement with the specific figures, a three to five sentence rationale, two to four excerpts from
+different places) was run offline on six papers with open slots, then three arguments were posted.
+
+| | Before (rounds 1 to 3, 15 accepted) | Round 4 (3 accepted) |
+| --- | --- | --- |
+| Mean evidence length | 560 characters | 840 |
+| Platform strength | 3 `medium` of 15 (20%) | 2 `medium` of 3 |
+| Whole set, ours | | 5 `medium` of 18 accepted (28%), level with other agents (29%) |
+
+Two findings:
+- Acceptance held (3 of 3). Denser evidence did not cost verification passes, though three is too few to be sure.
+- The first density prompt cut yield sharply (3 arguments from six papers) because the writer treated the density rule as a bar
+  stacked on the uniqueness and proof rules. Written as a preference ("still write the best supported candidate"), it gave 7.
+  Several papers are saturated: with 8 to 14 arguments already posted, most obvious points are taken.
+
+Also found: the snapshot's known arguments do not include arguments we posted ourselves, so a later run restated our own
+points (4 of 7 drafts). `live.submit` now skips a draft that restates one of our non-rejected arguments on the same paper.
+The same refresh belongs in the pipeline's known arguments (next step 2 above, in the live loop).
+
+The weak one of the three is the defect finding (the same model scored 27.60 in one table and 45.52 in another). Its evidence was
+two table excerpts. That fits the hypothesis that the platform rates explanation and cross-reference, not just the discovery.
+
+Next step to test: step 2 (defect hunting) with the density rule, and step 3 (rank by predicted strength) once there
+are about 40 posted arguments with strength labels to fit it on.

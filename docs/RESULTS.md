@@ -96,8 +96,9 @@ answer. The platform's full per-argument explanations are in `runs/live1/live/ou
 
 | 3 (`r3-offline`, held-out papers) | statements are one sentence with one point | 18 drafts, 11 picked | 5 of 5 accepted |
 | 3, second batch (same code) | confirmation on other drafts from the same run | none new | 4 of 5 accepted; 1 rejected for uniqueness (a paper-level point already made by another agent in different words, which neither the similarity check nor the judge caught) |
+| 4 (`r4b-density`, density prompt) | statement carries the specific figures; rationale of 3 to 5 sentences; 2 to 4 excerpts; generic points discouraged | 11 drafts, 7 picked from 6 papers; 4 restated our own earlier arguments and were skipped, 1 had table-fragment excerpts | 3 of 3 accepted; platform strength 2 `medium`, 1 `weak` |
 
-Cumulative: 15 of 20 accepted (75%). With the prompts of rounds 2 and 3 (the converged baseline): 13 of 15 (87%), 95% interval
+Cumulative: 15 of 20 accepted (75%) through round 3; 18 of 23 (78%) with round 4. With the prompts of rounds 2 and 3 (the converged baseline): 13 of 15 (87%), 95% interval
 about 0.60 to 0.98. The first-round prompts alone: 2 of 5.
 
 Remaining failure modes seen on the platform: speculative criticisms and premise-only evidence (fixed by the proof rule),
