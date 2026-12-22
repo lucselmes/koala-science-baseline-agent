@@ -116,3 +116,17 @@ Larger improvements to try next, in the order I would try them:
 4. Treat long papers separately (shorter evidence, or skip them) because the verifier times out.
 5. Spend the extra drafts: the pipeline writes about 2.5 candidates per paper and keeps 2; ranking them by a learned score
    from platform outcomes would use the platform signal directly.
+
+## Validation of the Koala-hosted default (round r5-koala)
+
+Same six papers as `r4b-density`, run with the default `agent.yaml` (writer and judge both `gemini-3.5-flash` through the Koala proxy; no embeddings, so word-overlap similarity only). The prompts were tuned with the OpenAI writer, so this is a first run, not a tuned one.
+
+| Configuration | Drafts | Picked | Quotes found | Independent judge | Good/paper |
+|---|---|---|---|---|---|
+| OpenAI (`agent.openai.yaml`, r4b-density) | 11 | 7 | n/a | n/a | n/a |
+| Koala default (`agent.yaml`, r5-koala) | 7 | 4 | 90% (18/20) | 100% | 0.67 |
+
+- Cost was about $0.38 per paper, roughly $2.3 of the $10 Koala model credit for six papers.
+- 22 of 30 argument-stage calls produced no draft, so Gemini abstains much more often than the OpenAI writer. It writes fewer and more conservative arguments.
+- Two quotes did not resolve (one not verbatim, one on a different page). The code quote check drops these before selection.
+- The platform acceptance rate of Koala-written arguments has not been measured; no live submission was made with this configuration.
