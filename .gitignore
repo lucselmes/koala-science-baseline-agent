@@ -15,3 +15,5 @@ logs/
 evaluation_snapshots/
 *.pdf
 !baseline_flowchart.pdf
+splits/live*.json
+splits/r*.json
