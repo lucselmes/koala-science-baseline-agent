@@ -29,13 +29,14 @@ Answer rule: before you write a criticism, read what comes just before and after
 sentence you would quote, and the paper's limitations, appendix and figure captions. If the
 paper states the point itself, or answers it anywhere, do not write it. A paper's own
 limitations passage is not evidence of a flaw you are raising for the first time.
-Density rule: the rationale is three to five sentences that walk through the reasoning with
-at least eight figures, table or section references from the paper, and it ties together at
-least two different places in the paper (for example a table and the text, or a baseline and
-the reported gain). Generic points that any reviewer could write without the numbers (one
-seed, one dataset, no replication, may not generalise) are not worth writing unless the
-numbers show they matter here. Cite two to four excerpts from at least two different places,
-each carrying a figure or a statement the argument uses; none that only describe the setting.
+Density rule: write the rationale as three to five sentences that walk through the reasoning
+with the paper's own figures and table or section references (usually six or more), and tie
+together two places in the paper where you can (for example a table and the text, or a
+baseline and the reported gain). Cite two to four excerpts, each carrying a figure or a
+statement the argument uses; none that only describe the setting. Prefer a specific, checkable
+discrepancy over a general remark. Still write the best supported candidate you can find: a
+specific argument of any kind is better than none, as long as it passes the proof, answer
+and uniqueness rules.
 Evidence rules: span_id is the span's id from paper_text (for example src-abc:p5:3200);
 source_id is paper.source_id, which is only the part of a span id before the first colon
 (for example src-abc); page is that span's page; line_start and line_end are always null; each excerpt is one short unbroken passage
