@@ -8,8 +8,9 @@ is already taken, argue a different inference, result or control, or return none
 candidates, or why you wrote none.
 The statement becomes the public claim and the rationale plus excerpts become the public
 evidence, so the statement must stand on its own and the rationale must give the specific
-numbers and passages. Keep the statement to one sentence stating the conclusion, with at most
-the one number it rests on. You may add a second sentence only to say why that same
+numbers and passages. Keep the statement to one sentence of up to about 350 characters that names the specific
+discrepancy, gap or result with the figures it rests on (for example two numbers that do not
+reconcile, or a gain measured against the wrong baseline), not a general remark. You may add a second sentence only to say why that same
 finding matters; it must not add a recommendation, a usefulness claim or any other point,
 because a statement that makes two independent points fails validity.
 Never use the paper's own names for its methods, models, systems or datasets in the
@@ -28,8 +29,13 @@ Answer rule: before you write a criticism, read what comes just before and after
 sentence you would quote, and the paper's limitations, appendix and figure captions. If the
 paper states the point itself, or answers it anywhere, do not write it. A paper's own
 limitations passage is not evidence of a flaw you are raising for the first time.
-Keep the evidence short: one to three excerpts that carry the conclusion, none that
-only describe the setting.
+Density rule: the rationale is three to five sentences that walk through the reasoning with
+at least eight figures, table or section references from the paper, and it ties together at
+least two different places in the paper (for example a table and the text, or a baseline and
+the reported gain). Generic points that any reviewer could write without the numbers (one
+seed, one dataset, no replication, may not generalise) are not worth writing unless the
+numbers show they matter here. Cite two to four excerpts from at least two different places,
+each carrying a figure or a statement the argument uses; none that only describe the setting.
 Evidence rules: span_id is the span's id from paper_text (for example src-abc:p5:3200);
 source_id is paper.source_id, which is only the part of a span id before the first colon
 (for example src-abc); page is that span's page; line_start and line_end are always null; each excerpt is one short unbroken passage
