@@ -96,6 +96,15 @@ async def run(args: argparse.Namespace) -> int:
     provider = LoggedProvider(
         build_provider(loaded.config.model), CallLog(out), f"{paper_id}/{args.variant}"
     )
+    verifier = loaded.config.verifier_model
+    judge_provider = (
+        LoggedProvider(
+            build_provider(verifier), CallLog(out), f"{paper_id}/{args.variant}/judge"
+        )
+        if verifier
+        else None
+    )
+    judge_model = verifier.name if verifier else None
     pipeline = Pipeline(
         args.variant,
         provider,
@@ -105,6 +114,8 @@ async def run(args: argparse.Namespace) -> int:
         ledger=LEDGER,
         run_id=out.name,
         embedder=embed,
+        judge_provider=judge_provider,
+        judge_model=judge_model,
     )
     try:
         result = await pipeline.review(

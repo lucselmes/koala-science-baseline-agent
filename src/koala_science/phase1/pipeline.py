@@ -71,8 +71,12 @@ class Pipeline:
         run_id: str,
         settings: dict[str, Any] | None = None,
         embedder=None,
+        judge_provider=None,
+        judge_model: str | None = None,
     ) -> None:
         self.embedder = embedder
+        self.judge_provider = judge_provider or provider
+        self.judge_model = judge_model or model
         self.variant, self.config = variant, VARIANTS[variant]
         self.provider, self.model, self.reviewer = provider, model, reviewer
         self.directory, self.ledger, self.run_id = directory, ledger, run_id
@@ -88,21 +92,29 @@ class Pipeline:
         pid = str(paper["id"])
         spans = {s.id: s for s in source.spans}
         names = names_to_describe(paper.get("title"), paper.get("abstract"))
-        caller = Caller(
-            self.provider,
-            model=self.model,
-            system=system_prompt(self.reviewer),
-            paper_block=paper_block(source, paper, known_arguments, names),
-            directory=self.directory,
-            ledger=self.ledger,
-            meta={
-                "variant": self.variant,
-                "run_id": self.run_id,
-                "paper_id": pid,
-                "inputs": {"paper_content_hash": source.content_hash},
-            },
-            settings=self.settings,
-        )
+        block = paper_block(source, paper, known_arguments, names)
+        meta = {
+            "variant": self.variant,
+            "run_id": self.run_id,
+            "paper_id": pid,
+            "inputs": {"paper_content_hash": source.content_hash},
+        }
+
+        def make(provider, model, system):
+            return Caller(
+                provider,
+                model=model,
+                system=system,
+                paper_block=block,
+                directory=self.directory,
+                ledger=self.ledger,
+                meta=dict(meta),
+                settings=self.settings,
+            )
+
+        caller = make(self.provider, self.model, system_prompt(self.reviewer))
+        # The selection judge is a different model from the writer.
+        judge = make(self.judge_provider, self.judge_model, system_prompt())
         failures: list[dict[str, str]] = []
 
         # Stage 1: claims.
@@ -196,7 +208,9 @@ class Pipeline:
                     }
                 )
 
-        await self._select(caller, candidates, spans, pid, failures, known_arguments)
+        await self._select(
+            caller, judge, candidates, spans, pid, failures, known_arguments
+        )
         arguments = [
             Argument(
                 **c["candidate"],
@@ -250,7 +264,9 @@ class Pipeline:
         item["known_embedding"], item["known_score"] = round(cos, 3), round(score, 3)
         return score >= HYBRID_DROP_AT, score >= HYBRID_DEMOTE_AT
 
-    async def _select(self, caller, candidates, spans, pid, failures, known) -> None:
+    async def _select(
+        self, caller, judge, candidates, spans, pid, failures, known
+    ) -> None:
         """Stage 4, fixed: quote check, similarity to known arguments, judge, duplicates,
         then the first two by claim rank, drafts close to a known argument last."""
         claims = [a["claim"] for a in known]
@@ -265,7 +281,7 @@ class Pipeline:
             if drop:
                 item["drop_reason"] = "similar_to_known"
                 continue
-            verdict, record = await caller.call(
+            verdict, record = await judge.call(
                 f"stage-04-judge-{item['candidate_id']}",
                 "selection_judge",
                 schemas.JudgeVerdict,

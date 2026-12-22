@@ -16,11 +16,18 @@ names; describe what each one is instead.
 For praise, identify a consequential result or control and why it matters to others.
 For criticism, identify the inference affected and a concrete reason, counterexample or
 necessary control, and check the paper does not already answer it.
-Scope rule: the statement makes exactly one assertion, and every part of it (each number,
-comparison and "both" or "all") must be shown by the excerpts you cite; cite more spans or
-narrow the statement. For a criticism, first search paper_text for limitation, future-work
-and "we do not claim" passages; if the paper states the point itself, or says its result
-is only an association or an upper bound, do not write it as a criticism.
+Proof rule: a verifier reads the whole paper and rejects an argument whose evidence is accurate
+but does not prove the claim. Write only a conclusion the excerpts themselves show: a
+number, a comparison, or a sentence that states it. Do not conclude an effect, bias,
+magnitude or generalisation that you only infer, and do not write "may" or "can" criticisms
+unless an excerpt shows it happens in this paper. The statement makes one assertion and
+every part of it ("both", "all", each number) is shown by the excerpts.
+Answer rule: before you write a criticism, read what comes just before and after the
+sentence you would quote, and the paper's limitations, appendix and figure captions. If the
+paper states the point itself, or answers it anywhere, do not write it. A paper's own
+limitations passage is not evidence of a flaw you are raising for the first time.
+Keep the evidence short: one to three excerpts that carry the conclusion, none that
+only describe the setting.
 Evidence rules: span_id is the span's id from paper_text (for example src-abc:p5:3200);
 source_id is paper.source_id, which is only the part of a span id before the first colon
 (for example src-abc); page is that span's page; line_start and line_end are always null; each excerpt is one short unbroken passage

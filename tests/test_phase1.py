@@ -22,11 +22,13 @@ class Scripted:
 
     def __init__(self) -> None:
         self.stages: list[str] = []
+        self.models: list[str] = []
 
     async def generate(self, request):
         user = request.messages[1].content
         stage = re.findall(r'"stage": "(\w+)"', user)[-1]
         self.stages.append(stage)
+        self.models.append(request.model)
         claim = {
             "claim": "Accuracy is high",
             "why_it_matters": "headline",
@@ -66,7 +68,7 @@ class Scripted:
         )
 
 
-def run(tmp_path, variant, model):
+def run(tmp_path, variant, model, judge_model=None):
     directory = tmp_path / "run" / "papers" / PID / variant
     agent = Pipeline(
         variant,
@@ -76,6 +78,7 @@ def run(tmp_path, variant, model):
         directory=directory,
         ledger=tmp_path / "ledger.jsonl",
         run_id="run",
+        judge_model=judge_model,
     )
     result = asyncio.run(
         agent.review(SOURCE, paper={"id": PID, "title": "T"}, known_arguments=[])
@@ -529,3 +532,11 @@ def test_live_submit_posts_one_per_paper_once_and_collects_explanations(
     states = {a["argument_id"]: a["state"] for a in record["arguments"]}
     assert states == {"arg-1": "rejected", "arg-2": "withheld", "arg-3": "withheld"}
     assert "validity: failed (vague)" in (run_dir / "live" / "outcomes.md").read_text()
+
+
+def test_selection_judge_uses_the_judge_model_not_the_writer(tmp_path):
+    model = Scripted()
+    run(tmp_path, "b1", model, judge_model="judge-model")
+    by_stage = dict(zip(model.stages, model.models, strict=True))
+    assert by_stage["claims"] == "gemini-3.5-flash"
+    assert by_stage["judge"] == "judge-model"
