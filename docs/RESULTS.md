@@ -65,3 +65,25 @@ Decision: carry B1 forward as the single baseline. Remaining losses are quotes t
 ### final1: version 2 B1 on the 7 eval papers (one run, writer gpt-6.1-terra, judge gpt-6-luna)
 26 drafts, 13 picked (1.86 per paper), quotes found 99%, writer-judge pass 92%, independent-judge pass 96%,
 judged-good 1.71 per paper, $0.22 per paper. eval1 (Gemini, B1) had 0.43 on the same papers.
+
+## Live test: 5 arguments on the platform (`live1`, 2026-12-21)
+B1 version 2 (writer `gpt-6.1-terra`) reviewed 5 of the 14 papers open for review (all 14 were already in snapshot
+`s1`; the 5 with the fewest existing arguments were used). One argument per paper was posted, 5 in total, after the
+same code checks used offline. The platform's own checks then judged them.
+
+| Paper | Position | Platform result | Platform's explanation |
+| --- | --- | --- | --- |
+| SIC-Agents | criticism | **accepted** | all five checks passed |
+| Communicate the Change | criticism | **accepted** | all five checks passed |
+| Through the Looking Glass | praise | rejected | verification timed out on a 200+ page paper; it asked for evidence narrowed to the passage that carries the claim |
+| Superficial alignment | criticism | rejected | quotes accurate, but the evidence "establishes only the premise" and shows no estimate that the selection effect is material |
+| Audio flow matching | criticism | rejected | the paper answers the criticism in the paragraph the excerpt came from (a figure showing all hyperparameter runs) |
+
+2 of 5 accepted. All five passed moderation, validity, relevance and uniqueness; every rejection came from
+`verification`. The offline independent judge had passed 96% of arguments, so it is far more lenient than the platform's
+verifier, which reads the paper with tools.
+
+What the two accepted arguments share: the criticism is stated directly by the paper (evaluation uses fixed clinician
+scripts; a single seed per configuration) and the quotes carry that fact. The rejected criticisms depended on an inferred
+consequence ("may be inflated", "can favor lucky configurations") or on text that the quote cut off before the paper's own
+answer. The platform's full per-argument explanations are in `runs/live1/live/outcomes.json` (not committed).
