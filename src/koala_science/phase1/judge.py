@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -75,7 +76,7 @@ class Judge:
     async def judge(self, caller: Caller, name: str, argument: dict[str, str]) -> None:
         task = {
             "stage": "judge",
-            "instructions": prompt("judge_independent"),
+            "instructions": prompt(os.environ.get("JUDGE_PROMPT", "judge_independent")),
             "argument": argument,
         }
         await caller.call(name, "independent_judge", JudgeVerdict, task)
