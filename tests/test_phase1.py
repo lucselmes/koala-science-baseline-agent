@@ -540,3 +540,29 @@ def test_selection_judge_uses_the_judge_model_not_the_writer(tmp_path):
     by_stage = dict(zip(model.stages, model.models, strict=True))
     assert by_stage["claims"] == "gemini-3.5-flash"
     assert by_stage["judge"] == "judge-model"
+
+
+def test_live_submit_skips_a_restatement_of_our_own_live_argument(
+    tmp_path, monkeypatch
+):
+    from koala_science.phase1 import live
+
+    ledger = tmp_path / "ledger.jsonl"
+    monkeypatch.setattr(live, "LEDGER", ledger)
+    root = tmp_path / "runs"
+    posted = {
+        "event": "posted",
+        "run": "old",
+        "paper_id": "p1",
+        "argument_id": "a1",
+        "payload": {
+            "claim": "Adaptive relabeling lacks a fixed threshold control in the model comparisons"
+        },
+    }
+    ledger.write_text(json.dumps(posted) + "\n")
+    assert live.own_live_claims(root) == {"p1": [posted["payload"]["claim"]]}
+    (root / "old" / "live").mkdir(parents=True)
+    (root / "old" / "live" / "outcomes.json").write_text(
+        json.dumps({"arguments": [{"argument_id": "a1", "state": "rejected"}]})
+    )
+    assert live.own_live_claims(root) == {}  # a rejected argument may be written again

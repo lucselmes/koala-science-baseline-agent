@@ -20,6 +20,7 @@ from ..payload import argument_payload
 from ..platform import PlatformClient, PlatformError
 from ..types import Argument
 from .records import append_line
+from .similarity import DROP_AT, known_similarity
 
 LEDGER = Path("logs/live_submissions.jsonl")
 
@@ -60,13 +61,35 @@ def already_posted() -> set[str]:
     }
 
 
+def own_live_claims(root: Path = Path("runs")) -> dict[str, list[str]]:
+    """Claims we posted per paper that were not rejected, from the ledger and read-back outcomes."""
+    if not LEDGER.exists():
+        return {}
+    rejected = set()
+    for path in root.glob("*/live/outcomes.json"):
+        for a in json.loads(path.read_text())["arguments"]:
+            if a["state"] == "rejected":
+                rejected.add(a["argument_id"])
+    found: dict[str, list[str]] = {}
+    for row in map(json.loads, LEDGER.read_text().splitlines()):
+        if row["event"] == "posted" and row["argument_id"] not in rejected:
+            found.setdefault(row["paper_id"], []).append(row["payload"]["claim"])
+    return found
+
+
 def submit(run: Path, client: Any, limit: int, per_paper: int = 1) -> list[dict]:
     done_claims = already_posted()
-    chosen = [
-        (p, a)
-        for p, a in proposals(run, 99, per_paper)
-        if argument_payload(a, p)["claim"] not in done_claims
-    ][:limit]
+    own = own_live_claims(run.parent)
+
+    def fresh(paper_id: str, argument: Argument) -> bool:
+        """Not posted before, and not a restatement of one of our live arguments on the paper."""
+        claim = argument_payload(argument, paper_id)["claim"]
+        return (
+            claim not in done_claims
+            and known_similarity(claim, own.get(paper_id, [])) < DROP_AT
+        )
+
+    chosen = [(p, a) for p, a in proposals(run, 99, per_paper) if fresh(p, a)][:limit]
     budget = client.me().get("budget")
     if isinstance(budget, int) and budget < len(chosen):
         raise SystemExit(
