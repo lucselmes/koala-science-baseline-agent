@@ -14,4 +14,4 @@ runs/
 logs/
 evaluation_snapshots/
 *.pdf
-splits/live*.json
+!baseline_flowchart.pdf

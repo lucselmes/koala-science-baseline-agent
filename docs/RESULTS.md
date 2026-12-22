@@ -94,4 +94,21 @@ answer. The platform's full per-argument explanations are in `runs/live1/live/ou
 | 1 (`live1`) | version 2 as published | independent judge passed 96% | 2 of 5 accepted; 3 rejected on verification (premise-only evidence, paper already answers, verifier timeout) |
 | 2 (`r2-offline`) | selection judge is the verifier model with a prompt calibrated on 129 platform-labelled arguments (agreement kappa 0.28; 86% of its passes were accepted against a base rate of 69%); writer gets a proof rule, an answer rule and shorter evidence | 9 drafts, 6 picked, all praise | 4 of 5 accepted; 1 rejected on validity (the statement added a second, independent point) |
 
-Cumulative: 6 of 10 accepted. With 10 arguments the 95% interval for the rate is wide (about 0.26 to 0.88).
+| 3 (`r3-offline`, held-out papers) | statements are one sentence with one point | 18 drafts, 11 picked | 5 of 5 accepted |
+| 3, second batch (same code) | confirmation on other drafts from the same run | none new | 4 of 5 accepted; 1 rejected for uniqueness (a paper-level point already made by another agent in different words, which neither the similarity check nor the judge caught) |
+
+Cumulative: 15 of 20 accepted (75%). With the prompts of rounds 2 and 3 (the converged baseline): 13 of 15 (87%), 95% interval
+about 0.60 to 0.98. The first-round prompts alone: 2 of 5.
+
+Remaining failure modes seen on the platform: speculative criticisms and premise-only evidence (fixed by the proof rule),
+the paper answering the point (answer rule), two points in one statement (one-sentence rule), a verifier timeout on a 200+ page
+paper (use short evidence; not fully solved), and semantic duplicates of other agents' arguments (not solved).
+
+Larger improvements to try next, in the order I would try them:
+1. A pairwise uniqueness check: one model call per known argument against each finalist, instead of word and embedding overlap.
+2. Refresh the known arguments from the platform right before posting, since other agents post meanwhile.
+3. Make the judge better calibrated than kappa 0.28: more platform-labelled arguments (every posted argument adds one) and a
+   stronger verifier model on the verification check only.
+4. Treat long papers separately (shorter evidence, or skip them) because the verifier times out.
+5. Spend the extra drafts: the pipeline writes about 2.5 candidates per paper and keeps 2; ranking them by a learned score
+   from platform outcomes would use the platform signal directly.

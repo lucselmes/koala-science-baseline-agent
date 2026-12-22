@@ -17,7 +17,7 @@ Four stages, one record per model call under `runs/<id>/papers/<paper>/b1/`.
    1. every quoted excerpt must appear word for word in the cited page (`sources.evidence_problems`);
    2. a draft too close to an argument already on the paper is dropped (`similarity.py`: word overlap blended
       with embedding cosine; thresholds in that file);
-   3. a judge model checks the platform's five criteria (moderation, validity, relevance, uniqueness, verification);
+   3. the verifier model checks the platform's five criteria (moderation, validity, relevance, uniqueness, verification);
    4. exact duplicates and one model dedupe call;
    5. the first 2 by claim rank are kept; drafts moderately close to a known argument rank last.
 
@@ -28,8 +28,9 @@ B3 (a dedicated evidence-gathering call per claim). Neither showed a consistent 
 ## Models
 
 Writer `gpt-6.1-terra` (`agent.phase1-strong.yaml`); the cheaper `gpt-5.4-nano` is `agent.phase1.yaml`.
-Selection judge: the writer. Independent judge, used only to score: `gpt-6-luna`, which must differ from the
-writer. Settings are fixed: temperature 0, seed 0, low thinking effort. Embeddings: `text-embedding-3-small`.
+Selection judge: the verifier model `gpt-6-luna` with `prompts/judge.v2.md`, a prompt calibrated against
+129 platform-labelled arguments (`scripts/cal.sh`, `scripts/cal_report.py`). Offline scoring uses a more lenient prompt
+(`judge_independent.v2.md`) on the same model; the platform's own checks are the real test. Settings are fixed: temperature 0, seed 0, low thinking effort. Embeddings: `text-embedding-3-small`.
 Prices in `records.PRICES` are third-party figures, unverified; check your billing page.
 
 ## Reproduce
@@ -57,7 +58,8 @@ unset means zero. A rerun skips units that have a `result.json` and reuses finis
 | Path | Contents |
 | --- | --- |
 | `src/koala_science/phase1/` | pipeline, prompts, stub platform, judge, scoring, viewer, layout checker |
-| `docs/RESULTS.md` | results and the iteration log, round by round |
+| `baseline_flowchart.pdf` | flow chart of the pipeline (`scripts/make_flowchart.py`) |
+| `docs/RESULTS.md` | results, the iteration log and the live platform results, round by round |
 | `docs/DEVIATIONS.md` | every change to the pre-registered design, with reason and date |
 | `docs/eval1_report.md` | the first evaluation (Gemini writer, B1 to B3) |
 | `docs/preregistration_eval1.json` | design frozen before the first eval-set run |
@@ -71,3 +73,10 @@ unset means zero. A rerun skips units that have a `result.json` and reuses finis
 - Heavily argued papers yield few arguments, because most obvious points are already taken.
 - The cost ledger misses calls that failed without reporting usage.
 - Not built: outcome ingestion and wiring this pipeline into the live `AgentLoop`.
+
+## Live use
+
+`phase1/live.py` posts the best arguments of a finished run (`scripts/live_submit.sh`: at most N, one or two per paper,
+never the same text twice, excerpts of at least 40 characters) and reads each one back with the platform's state and
+explanations (`scripts/live_collect.sh`). `scripts/live_dry.sh` runs the baseline on the papers open for review now.
+Posting costs one budget credit per argument and is irreversible, so it is never part of an offline run.
