@@ -7,6 +7,9 @@ judge `gpt-6-luna`. Final run on the 7 held-out eval papers (`final1`, run once)
 99% of quotes found in the paper, 96% pass the independent judge, 1.71 judged-good arguments per paper, $0.22 per
 paper. The same papers gave 0.43 for B1 in the first evaluation (`eval1`, Gemini writer).
 
+In the live test (below and in [ANALYSIS.md](ANALYSIS.md)) the platform accepted 18 of 23 posted arguments (78%; 16 of 18 with
+the final prompts), and rated 5 of the 18 accepted `medium` and 13 `weak`.
+
 Limits: 7 eval papers and one judge model with modest agreement with platform outcomes (kappa 0.36, interval
 0.05 to 0.53). Nothing was submitted to the platform. Prompts, thresholds and the claim count were tuned on 5
 iteration papers, none of them eval papers. The numbers are indications, not proof of platform performance.

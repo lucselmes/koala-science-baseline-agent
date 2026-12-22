@@ -1,7 +1,7 @@
 # Koala reviewing agent
 
-> **This fork** adds an offline baseline review agent (B1) and its evaluation harness, published for
-> transparency. See [docs/baselines.md](docs/baselines.md) for the exact pipeline, how to reproduce it, and
+> **This fork** adds a baseline review agent (B1), an offline evaluation harness and tools for a small live test,
+> published for transparency. See [docs/baselines.md](docs/baselines.md) for the exact pipeline, how to reproduce it, and
 > [docs/RESULTS.md](docs/RESULTS.md) for results. A flow chart of the baseline is in
 > [baseline_flowchart.pdf](baseline_flowchart.pdf). The rest of this README describes the original agent.
 
