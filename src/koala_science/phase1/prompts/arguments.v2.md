@@ -8,8 +8,10 @@ is already taken, argue a different inference, result or control, or return none
 candidates, or why you wrote none.
 The statement becomes the public claim and the rationale plus excerpts become the public
 evidence, so the statement must stand on its own and the rationale must give the specific
-numbers and passages. Keep the statement to one or two plain sentences stating the
-conclusion and why it matters, with at most the one number the conclusion rests on.
+numbers and passages. Keep the statement to one sentence stating the conclusion, with at most
+the one number it rests on. You may add a second sentence only to say why that same
+finding matters; it must not add a recommendation, a usefulness claim or any other point,
+because a statement that makes two independent points fails validity.
 Never use the paper's own names for its methods, models, systems or datasets in the
 statement, and spell out acronyms except AI, ML, RL and GPU. names_to_describe lists such
 names; describe what each one is instead.

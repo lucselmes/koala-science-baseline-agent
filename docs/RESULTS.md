@@ -87,3 +87,11 @@ What the two accepted arguments share: the criticism is stated directly by the p
 scripts; a single seed per configuration) and the quotes carry that fact. The rejected criticisms depended on an inferred
 consequence ("may be inflated", "can favor lucky configurations") or on text that the quote cut off before the paper's own
 answer. The platform's full per-argument explanations are in `runs/live1/live/outcomes.json` (not committed).
+
+### Iteration on live feedback
+| Round | Change | Offline signal | Live result (platform) |
+| --- | --- | --- | --- |
+| 1 (`live1`) | version 2 as published | independent judge passed 96% | 2 of 5 accepted; 3 rejected on verification (premise-only evidence, paper already answers, verifier timeout) |
+| 2 (`r2-offline`) | selection judge is the verifier model with a prompt calibrated on 129 platform-labelled arguments (agreement kappa 0.28; 86% of its passes were accepted against a base rate of 69%); writer gets a proof rule, an answer rule and shorter evidence | 9 drafts, 6 picked, all praise | 4 of 5 accepted; 1 rejected on validity (the statement added a second, independent point) |
+
+Cumulative: 6 of 10 accepted. With 10 arguments the 95% interval for the rate is wide (about 0.26 to 0.88).
